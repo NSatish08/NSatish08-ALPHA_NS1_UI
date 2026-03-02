@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description"
+        content="ALPHA_NS_UI - Modular Flux Box UI framework by N Satish Kumar for scalable, neon-themed web interfaces with 3D and animation support." />
+    <meta name="author" content="N Satish Kumar" />
+    <title> ALPHA CSS FRAMEWORK - ALPHA_NS_UI</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Oswald:wght@700&family=Montserrat:wght@300;600&display=swap"
+        rel="stylesheet" />
+    <link rel="icon"
+        href="https://image2url.com/r2/default/images/1772305406119-80e0ffb7-52e3-467e-8243-7e0feaab68bc.jpeg" />
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #061017, #203a43, #0f2027);
+            background-size: 300% 300%;
+            animation: bgMove 25s ease infinite alternate;
+            font-family: 'Montserrat', sans-serif;
+            color: #d4af37;
+            min-height: 100vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 90px 25px 130px 175px;
+            /* Adjusted for sidebar clearance */
+            scroll-behavior: smooth;
+            line-height: 1.5;
+            perspective: 2000px;
+        }
+
+        /* VIDEO HERO MODULE */
+        .hero-video-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            object-fit: cover;
+            filter: brightness(0.4) saturate(1.2);
+        }
+
+        .video-overlay-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            background: radial-gradient(circle, transparent 20%, rgba(8, 12, 25, 0.4) 100%);
+        }
+
+        .video-overlay-content h2 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 8px;
+            text-shadow: 0 0 15px rgba(0, 234, 255, 0.6);
+            animation: heroReveal 1s ease-out;
+        }
+
+        .video-overlay-content p {
+            font-size: 13px;
+            color: #a0aec0;
+            margin-bottom: 15px;
+            animation: heroReveal 1.2s ease-out;
+        }
+
+        @keyframes heroReveal {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* REFINED PROFILE TEXT */
+        .ns-profile-title {
+            font-size: 24px;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 5px;
+        }
+
+        .ns-profile-subtitle {
+            color: #ffcc00;
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* HERO PROFILE STACK */
+        .hero-profile-card {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            color: #fff;
+            text-align: left;
+        }
+
+        .hero-profile-card h1 {
+            font-size: 28px;
+            line-height: 1.1;
+            margin: 10px 0;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00ffff, #d14d97);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 1px solid #00ffff;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #00ffff;
+            font-weight: 900;
+        }
+
+        .bio {
+            font-size: 12px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 11px;
+            margin: 10px 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-mini {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 900;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-main {
+            background: #00ffff;
+            color: #001122;
+            border: none;
+        }
+
+        .btn-outline {
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            background: transparent;
+        }
+
+        .profile-visual {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50%;
+        }
+
+        .profile-visual:hover {
+            box-shadow: 0 0 40px #ffcc00;
+            /* Gold Neon Glow */
+            transform: scale(1.05);
+        }
+
+        .image-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(#00ffff, #d14d97, #ffcc00 80%, #00ffff);
+            /* animation removed as per user request */
+        }
+
+        .image-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #0a0f1e;
+        }
+
+        .fresher-tag {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background: #d14d97;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        /* 3D CUBE PROFILE CARDS */
+        .cube-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cube-card {
+            position: absolute;
+            width: 160px;
+            height: 220px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid currentColor;
+            background: #0a0f1e;
+        }
+
+        /* ADVANCED MARQUEE ICONS */
+        .marquee-icon-track {
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+        }
+
+        /* CARD STACK ANIMATIONS */
+        .stack-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .shifting-card {
+            position: absolute;
+            width: 150px;
+            height: 200px;
+            background: #0a0f1e;
+            border: 2px solid #00ffff;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .shifting-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-bottom: 2px solid #00ffff;
+        }
+
+        .shifting-card .name-tag {
+            padding: 10px;
+            font-size: 10px;
+            text-align: center;
+            font-weight: 900;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* LOGIN FORM ESCAPE */
+        .escape-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .escape-form input {
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(128, 224, 255, 0.3);
+            border-radius: 4px;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .escape-form input:focus {
+            border-color: #80e0ff;
+            box-shadow: 0 0 10px rgba(128, 224, 255, 0.3);
+        }
+
+        .btn-escape-container {
+            position: relative;
+            height: 40px;
+            margin-top: 10px;
+        }
+
+        .escape-btn {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background: #d14d97;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 0 15px #d14d97;
+        }
+
+        @keyframes bgMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            100% {
+                background-position: 100% 60%;
+            }
+        }
+
+        /* TOP NAV */
+        nav.top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background: rgba(8, 12, 25, 0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1.5px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 45px;
+            z-index: 1010;
+            user-select: none;
+            box-shadow: 0 0 18px #80561844 inset;
+        }
+
+        nav.top-nav .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            user-select: none;
+        }
+
+        nav.top-nav .logo-container img {
+            height: 52px;
+            width: 52px;
+            border-radius: 9px;
+            filter: drop-shadow(0 0 18px #80e0ff);
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav.top-nav .logo-container img:hover,
+        nav.top-nav .logo-container img:focus {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 24px #80e0ff) drop-shadow(0 0 36px #80e0ff) drop-shadow(0 0 50px #a0e0ff);
+            outline: none;
+        }
+
+        nav.top-nav .brand-text {
+            font-weight: 900;
+            font-size: 30px;
+            font-family: monospace;
+            color: #80e0ff;
+            letter-spacing: 2.3px;
+            user-select: none;
+        }
+
+        nav.top-nav .nav-buttons {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav.top-nav .nav-buttons button,
+        nav.top-nav .nav-buttons a {
+            position: relative;
+            padding: 15px 54px;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 2.1px;
+            border: 2.3px solid #80e0ff;
+            color: #80e0ff;
+            background: transparent;
+            border-radius: 7px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: monospace;
+            box-shadow: 0 0 14px #80e0ff, 0 0 26px #80e0ff inset;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 150px;
+            transition: color 0.3s ease, background-color 0.38s ease,
+                box-shadow 0.42s ease, transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        nav.top-nav .nav-buttons button:hover,
+        nav.top-nav .nav-buttons a:hover,
+        nav.top-nav .nav-buttons button:focus,
+        nav.top-nav .nav-buttons a:focus {
+            color: #001122;
+            background-color: #80e0ff;
+            box-shadow: 0 0 40px #80e0ff, 0 0 48px #80e0ff inset,
+                0 0 82px #80e0ff;
+            outline: none;
+            transform: scale(1.13);
+            z-index: 5;
+        }
+
+        /* special purple button */
+        #help-btn {
+            background: transparent;
+            border: 2px solid #d14d97;
+            color: #d14d97;
+            box-shadow: 0 0 16px #d14d97 inset;
+            transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #help-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 220%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    #d14d97cc,
+                    transparent);
+            transform: skewX(-20deg);
+            transition: all 0.5s ease;
+            z-index: 0;
+        }
+
+        #help-btn:hover::before,
+        #help-btn:focus::before {
+            left: 0;
+        }
+
+        #help-btn:hover,
+        #help-btn:focus {
+            color: #001122;
+            background-color: #d14d97;
+            box-shadow: 0 0 38px #d14d97, inset 0 0 28px #d14d97;
+            outline: none;
+            z-index: 1;
+        }
+
+        #help-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SIDE NAV */
+        nav.side-nav {
+            position: fixed;
+            top: 72px;
+            left: 0;
+            width: 70px;
+            /* Slim default width */
+            height: calc(100vh - 72px);
+            background: rgba(10, 16, 30, 0.85);
+            backdrop-filter: blur(15px);
+            border-right: 1.5px solid rgba(128, 224, 255, 0.3);
+            padding: 30px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            user-select: none;
+            z-index: 1000;
+            box-shadow: inset 3px 0 15px rgba(0, 255, 255, 0.1);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        nav.side-nav:hover {
+            width: 200px;
+            /* Expanded width on hover */
+            background: rgba(10, 16, 30, 0.95);
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5), inset 3px 0 15px rgba(0, 255, 255, 0.1);
+        }
+
+        nav.side-nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            font-family: monospace;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #80e0ffcc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            width: 100%;
+            gap: 20px;
+        }
+
+        nav.side-nav a .nav-icon {
+            font-size: 20px;
+            min-width: 30px;
+            text-align: center;
+            display: inline-block;
+            filter: drop-shadow(0 0 5px rgba(128, 224, 255, 0.5));
+        }
+
+        nav.side-nav a .nav-label {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        nav.side-nav:hover a .nav-label {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        nav.side-nav a:hover,
+        nav.side-nav a:focus {
+            color: #80e0ffee;
+            border-color: #80e0ff;
+            outline: none;
+            text-shadow: 0 0 14px #80e0ffaa;
+        }
+
+        /* MAIN content */
+        main {
+            padding-top: 100px;
+            max-width: 1000px;
+            /* Increased slightly for 2-column comfort */
+            width: 100%;
+            margin: 0;
+        }
+
+        /* HERO HEADER */
+        header.hero-header {
+            border-left: 6px solid #80e0ff;
+            padding-left: 28px;
+            margin-bottom: 72px;
+            user-select: none;
+            color: #80e0ff;
+            font-family: monospace;
+            position: relative;
+            overflow: visible;
+        }
+
+        header.hero-header h1 {
+            font-size: clamp(2.5rem, 8vw, 5.8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 14px;
+            animation: fadeInUp 2.8s ease forwards;
+            opacity: 0;
+        }
+
+        header.hero-header h1 span {
+            color: #00ffffcc;
+            animation: neonPulse 3.2s ease-in-out infinite alternate;
+            text-shadow: 0 0 8px #00ffffcc, 0 0 22px #00ffffcc,
+                0 0 44px #00ffffcc;
+        }
+
+        header.hero-header p {
+            font-size: 1.18rem;
+            color: #66ccffcc;
+            max-width: 580px;
+            user-select: text;
+            letter-spacing: 1.3px;
+            line-height: 1.6;
+            animation: fadeInUp 3.8s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(42px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes neonPulse {
+            0% {
+                text-shadow: 0 0 8px #00ffffcc, 0 0 22px #00ffffcc,
+                    0 0 44px #00ffffcc;
+                color: #00ffffcc;
+            }
+
+            100% {
+                text-shadow: 0 0 20px #00ffffff, 0 0 38px #00ffffff,
+                    0 0 66px #00ffffff, 0 0 90px #00ffffff;
+                color: #50f2ff;
+            }
+        }
+
+        /* LIST MODULE UPGRADES */
+        .floating-list-container {
+            padding: 24px;
+            background: rgba(8, 12, 25, 0.4);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 255, 0.1);
+            animation: float3D 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+            min-width: 250px;
+        }
+
+        @keyframes float3D {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(0) rotateY(0);
+            }
+
+            33% {
+                transform: translateY(-10px) rotateX(2deg) rotateY(-2deg);
+            }
+
+            66% {
+                transform: translateY(5px) rotateX(-1deg) rotateY(1deg);
+            }
+        }
+
+        .typewriter-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .typewriter-item {
+            font-family: 'Segoe UI Mono', monospace;
+            font-size: 13px;
+            color: #00ff88;
+            margin-bottom: 12px;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #00ff88;
+            width: 0;
+            animation: typing 3s steps(30, end) forwards, blink 0.75s step-end infinite;
+        }
+
+        .typewriter-item:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .typewriter-item:nth-child(2) {
+            animation-delay: 3.5s;
+        }
+
+        .typewriter-item:nth-child(3) {
+            animation-delay: 6.5s;
+        }
+
+        .typewriter-item:nth-child(4) {
+            animation-delay: 9.5s;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+
+            from,
+            to {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: #00ff88;
+            }
+        }
+
+        /* FLUX GRID 2x2 */
+        .flux-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px 36px;
+        }
+
+        /* FLUX CARD */
+        .flux-card {
+            background: rgba(10, 15, 30, 0.88);
+            padding: 28px 34px 52px 34px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(128, 224, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(128, 224, 255, 0.05);
+            font-family: monospace;
+            font-weight: 600;
+            font-size: 14.4px;
+            line-height: 1.6;
+            color: #80e0ff;
+            position: relative;
+            white-space: pre-wrap;
+            user-select: text;
+            min-height: 190px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .flux-card:hover {
+            box-shadow: 0 0 30px rgba(128, 224, 255, 0.2), inset 0 0 15px rgba(128, 224, 255, 0.1);
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(128, 224, 255, 0.6);
+            cursor: pointer;
+        }
+
+        /* Card label */
+        .card-label {
+            position: absolute;
+            top: 12px;
+            left: 18px;
+            font-size: 9.3px;
+            font-weight: 900;
+            text-transform: uppercase;
+            opacity: 0.55;
+            letter-spacing: 3.5px;
+            pointer-events: none;
+            user-select: none;
+            transform: translateZ(30px);
+        }
+
+        /* Copy button */
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            border: 1.6px solid currentColor;
+            background: transparent;
+            color: currentColor;
+            font-size: 9.6px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            padding: 6px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease,
+                box-shadow 0.3s ease;
+            user-select: none;
+            font-family: monospace;
+            z-index: 2;
+            transform: translateZ(40px);
+        }
+
+        .copy-btn:hover,
+        .copy-btn:focus {
+            background: currentColor;
+            color: #001122;
+            box-shadow: 0 0 12px currentColor, inset 0 0 10px currentColor;
+            outline: none;
+        }
+
+        .copy-btn.copy-success {
+            border-color: #00ff88 !important;
+            color: #00ff88 !important;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+            transform: translateZ(40px) scale(1.1);
+        }
+
+        /* Preview card */
+        .flux-card.preview {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 700;
+            font-size: 18.5px;
+            white-space: normal;
+            min-height: 190px;
+            user-select: none;
+            text-align: center;
+            line-height: 1.4;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .flux-card.preview:hover {
+            transform: none;
+            cursor: default;
+            box-shadow: 0 0 20px currentColor;
+        }
+
+        /* Buttons inside preview */
+        .preview button {
+            user-select: none;
+            font-weight: 700;
+            font-family: monospace;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            border: 2.5px solid;
+            padding: 12px 26px;
+            font-size: 13.5px;
+            text-transform: uppercase;
+        }
+
+        /* Spin box */
+        .spin-box {
+            width: 90px;
+            height: 90px;
+            border: 3px solid currentColor;
+            border-radius: 6px;
+            animation: spin 6s linear infinite;
+            box-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+        }
+
+        /* Marquee */
+        .marquee-track {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scroll 10s linear infinite;
+            font-weight: 900;
+            font-size: 18px;
+            user-select: none;
+        }
+
+        /* View more btn */
+        .section-footer {
+            text-align: center;
+            margin-top: 64px;
+        }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: rgba(128, 224, 255, 0.05);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            border-radius: 50px;
+            border: 1px solid rgba(128, 224, 255, 0.3);
+            color: #80e0ff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            user-select: none;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .view-btn:hover {
+            background: #80e0ff;
+            color: #061017;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(128, 224, 255, 0.4);
+            border-color: #80e0ff;
+        }
+
+        .view-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .view-btn::after {
+            content: '→';
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .view-btn:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Section Specific Adjustments */
+        section.hero {
+            border-color: #80e0ff;
+            color: #80e0ff;
+        }
+
+        section.hero .view-btn {
+            border-color: rgba(128, 224, 255, 0.3);
+            color: #80e0ff;
+        }
+
+        section.hero .view-btn:hover {
+            background: #80e0ff;
+            border-color: #80e0ff;
+        }
+
+        section.buttons {
+            border-color: #d14d97;
+            color: #d14d97;
+        }
+
+        section.buttons .view-btn {
+            color: #d14d97;
+            border-color: rgba(209, 77, 151, 0.3);
+            background: rgba(209, 77, 151, 0.05);
+        }
+
+        section.buttons .view-btn:hover {
+            background: #d14d97;
+            color: #fff;
+            border-color: #d14d97;
+            box-shadow: 0 8px 25px rgba(209, 77, 151, 0.4);
+        }
+
+        section.marquee {
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        section.marquee .view-btn {
+            color: #00ff88;
+            border-color: rgba(0, 255, 136, 0.3);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        section.marquee .view-btn:hover {
+            background: #00ff88;
+            color: #002711;
+            border-color: #00ff88;
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+        }
+
+        section.three {
+            border-color: #ff8800;
+            color: #ff8800;
+        }
+
+        section.three .view-btn {
+            color: #ff8800;
+            border-color: rgba(255, 136, 0, 0.3);
+            background: rgba(255, 136, 0, 0.05);
+        }
+
+        section.three .view-btn:hover {
+            background: #ff8800;
+            color: #3d1a00;
+            border-color: #ff8800;
+            box-shadow: 0 8px 25px rgba(255, 136, 0, 0.4);
+        }
+
+        section.animations {
+            border-color: #bb00ff;
+            color: #bb00ff;
+        }
+
+        section.animations .view-btn {
+            color: #bb00ff;
+            border-color: rgba(187, 0, 255, 0.3);
+            background: rgba(187, 0, 255, 0.05);
+        }
+
+        section.animations .view-btn:hover {
+            background: #bb00ff;
+            color: #fff;
+            border-color: #bb00ff;
+            box-shadow: 0 8px 25px rgba(187, 0, 255, 0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            max-width: 900px;
+            width: 100%;
+            border-top: 1.5px solid #222;
+            padding: 75px 25px 45px;
+            font-size: 13.2px;
+            color: #999;
+            user-select: none;
+            font-family: monospace;
+            margin: auto;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 32px;
+            margin-bottom: 18px;
+            font-weight: 900;
+            color: #80e0ff;
+            user-select: none;
+        }
+
+        /* Animations */
+        @keyframes scroll {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ADVANCED MARQUEE ANIMATIONS */
+        @keyframes scroll-cloud {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes vertical-stream {
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        .marquee-cloud {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            animation: scroll-cloud 20s linear infinite;
+        }
+
+        .marquee-cloud:hover {
+            animation-play-state: paused;
+        }
+
+        .cloud-item {
+            padding: 8px 16px;
+            background: rgba(8, 12, 25, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            border-radius: 8px;
+            white-space: nowrap;
+            font-weight: 900;
+            color: #ffcc00;
+            /* Gold for better readability */
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .vertical-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: vertical-stream 15s linear infinite;
+        }
+
+        .stream-item {
+            font-family: monospace;
+            color: #d14d97;
+            text-shadow: 0 0 10px rgba(209, 77, 151, 0.4);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* MAGNETIC BUTTON STYLES */
+        .magnetic-wrap {
+            display: inline-block;
+            padding: 30px;
+            margin: -30px;
+        }
+
+        .magnetic-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 28px;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.05);
+            font-weight: 900;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.1);
+            /* Golden Multi-gradient shadow */
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d14d97, #ffcc00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #001122;
+            font-size: 20px;
+            box-shadow: 0 0 20px #d14d97, 0 0 40px rgba(255, 204, 0, 0.4);
+            /* Dual-glow shadow */
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 40px #d14d97;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            body {
+                padding: 90px 15px 130px 15px;
+            }
+
+            main {
+                max-width: 100%;
+            }
+
+            nav.side-nav {
+                top: auto;
+                bottom: 0;
+                width: 100% !important;
+                /* Force full width on mobile */
+                height: 70px;
+                flex-direction: row;
+                padding: 0;
+                gap: 2px;
+                border-right: none;
+                border-top: 1.5px solid rgba(128, 224, 255, 0.3);
+                justify-content: space-around;
+                align-items: center;
+                transition: none;
+            }
+
+            nav.side-nav a {
+                padding: 5px;
+                flex-direction: column;
+                gap: 4px;
+                justify-content: center;
+            }
+
+            nav.side-nav a .nav-icon {
+                font-size: 18px;
+            }
+
+            nav.side-nav a .nav-label {
+                opacity: 1;
+                transform: none;
+                font-size: 8px;
+                letter-spacing: 0;
+            }
+
+            nav.side-nav a {
+                padding: 10px;
+                font-size: 12px;
+                border: none;
+                letter-spacing: 0.05em;
+            }
+
+            header.hero-header {
+                padding-left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav" role="banner" aria-label="Primary navigation">
+        <div class="logo-container">
+            <img src="https://image2url.com/r2/default/images/1772305406119-80e0ffb7-52e3-467e-8243-7e0feaab68bc.jpeg"
+                alt="ALPHA_NS_UI Logo" tabindex="0" />
+            <div class="brand-text" aria-label="ALPHA_NS_UI logo text">ALPHA_NS_UI</div>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="about-btn" aria-label="About ALPHA_NS_UI Framework" tabindex="0">ABOUT_UI</button>
+            <button id="help-btn" aria-label="Help and Support" tabindex="0"><span>HELP</span></button>
+        </div>
+    </nav>
+
+    <!-- Side Navigation -->
+    <nav class="side-nav" role="navigation" aria-label="Section navigation">
+        <a href="#hero-section" aria-current="page"><span class="nav-icon">⚡</span><span
+                class="nav-label">HERO_SEC</span></a>
+        <a href="#buttons-section"><span class="nav-icon">🖱️</span><span class="nav-label">BUTTONS</span></a>
+        <a href="#lists-section"><span class="nav-icon">📋</span><span class="nav-label">LISTS</span></a>
+        <a href="#cards-section"><span class="nav-icon">🎴</span><span class="nav-label">CARDS</span></a>
+        <a href="#marquee-section"><span class="nav-icon">🎞️</span><span class="nav-label">MARQUEE</span></a>
+        <a href="#animations-section"><span class="nav-icon">🌀</span><span class="nav-label">ANIM</span></a>
+        <a href="#threejs-section"><span class="nav-icon">🧊</span><span class="nav-label">THREE.JS</span></a>
+        <a href="list.html" style="color: #ff66cc; border-top: 1px solid #ff66cc33; margin-top: 10px;">
+            <span class="nav-icon">📜</span><span class="nav-label">MANIFEST</span>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-header" id="hero-section">
+        <h1>Alpha<br /><span>CSS</span> Templates</h1>
+        <p>
+            Advanced CSS utility architecture.<br />
+            Free-access blueprint by N Satish Kumar. <br>
+            user's a esaily able to select thare requried template and use it in thare project.
+        </p>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" aria-label="Hero Flux System Section" tabindex="0">
+            <div class="section-label"> </div>
+            <div class="section-title"></div>
+
+            <div class="flux-grid">
+                <!-- HERO SOURCE (LEFT) -->
+                <article class="flux-card">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">NSatish_Logic</div>
+                    <pre>/* Video Background Engine */
+.hero-video-bg {
+  object-fit: cover;
+  filter: brightness(0.5);
+  animation: fadeUp 1s;
+}</pre>
+                </article>
+
+                <!-- REFINED PROFILE CARD (RIGHT) -->
+                <article class="flux-card preview" style="min-height: 480px; text-align: left;">
+                    <div class="hero-profile-card">
+                        <div class="profile-visual" style="margin: 0 0 20px 0;">
+                            <div class="image-ring">
+                                <img src="https://image2url.com/r2/default/images/1770611636663-21ddcba8-ff19-4d14-96af-7ce2976b4bf0.jpeg"
+                                    alt="NSatish Kumar">
+                            </div>
+                        </div>
+                        <h2 class="ns-profile-title">NSatish <br /><span class="gradient-text">KUMAR</span></h2>
+                        <div class="ns-profile-subtitle">FREELANCER & FULL STACK DEVELOPER</div>
+                        <p class="bio" style="margin-bottom: 15px;">
+                            Architecting scalable Java systems & AI data solutions.
+                            Specializing in AWS cloud infrastructure and machine learning integrations.
+                        </p>
+                        <div class="meta-info" style="margin-bottom: 20px;">
+                            <span>📍 Bengaluru, Karnataka</span>
+                            <span>✉️ nsxy09@gmail.com</span>
+                        </div>
+                        <div class="btn-group">
+                            <a href="mailto:nsxy09@gmail.com" class="btn-mini btn-main"
+                                style="background: #ffcc00; color: #000;">HIRE_NODE</a>
+                            <a href="https://github.com/NSatish08" target="_blank" class="btn-mini btn-outline"
+                                style="border-color: #ffcc00; color: #ffcc00;">PROJECTS</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- VIDEO HERO SOURCE (LEFT) -->
+                <article class="flux-card">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Flux_Cinematic</div>
+                    <pre>&lt;video autoplay muted loop&gt;
+  &lt;source src="flux-bg.mp4"&gt;
+&lt;/video&gt;</pre>
+                </article>
+
+                <!-- VIDEO HERO DESIGN (RIGHT) -->
+                <article class="flux-card preview" style="padding: 0; overflow: hidden; min-height: 300px;">
+                    <div class="hero-video-container">
+                        <video autoplay muted loop playsinline class="hero-video-bg">
+                            <source
+                                src="https://cdn.videvo.net/videvo_files/video/free/2019-11/small_watermarked/191103_03_Barcelona_1080p_preview.webm"
+                                type="video/webm" />
+                        </video>
+                        <div class="video-overlay-content">
+                            <h2>Welcome to My Portfolio</h2>
+                            <p>NSatish Kumar | Full Stack Developer</p>
+                            <a href="mailto:nsxy09@gmail.com" class="btn-mini btn-main"
+                                style="background: #00eaff; color: #000; border-radius: 20px; padding: 10px 25px;">GET_IN_TOUCH</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="section-footer">
+                <a href="https://nsatish08.github.io/HERO_UI/" class="view-btn" aria-label="View more hero system details"
+                    style="text-decoration: none;"><span>VIEW_MORE</span></a>
+            </div>
+        </section>
+
+        <!-- BUTTONS SECTION -->
+        <section class="buttons" id="buttons-section" aria-label="Button Modules Section" tabindex="0">
+            <div class="section-label"></div>
+            <div class="section-title">
+                <h1>Button Modules</h1>
+            </div>
+
+            <div class="flux-grid">
+                <article class="flux-card" aria-label="Magnetic Button snippet">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Magnetic_Node</div>
+                    <pre>/* Golden Glow Node */
+.magnetic-btn {
+  box-shadow: 0 0 15px #ffd700, 
+              0 0 30px #d14d9733;
+}</pre>
+                </article>
+                <article class="flux-card preview" aria-label="Magnetic button preview">
+                    <div class="magnetic-wrap">
+                        <button class="magnetic-btn">MAGNETIC_NODE</button>
+                    </div>
+                </article>
+
+                <article class="flux-card" aria-label="Play Cursor Button snippet">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Play_Trigger</div>
+                    <pre>/* Dual-Glow Trigger */
+.play-btn {
+  background: linear-gradient(135deg, #d14d97, #ffcc00);
+  box-shadow: 0 0 20px #d14d97, 
+              0 0 40px #ffcc0066;
+}</pre>
+                </article>
+                <article class="flux-card preview" aria-label="Play button preview">
+                    <button class="play-btn">▶</button>
+                </article>
+            </div>
+            <div class="section-footer">
+                <a href="https://alphatech05.github.io/Buttons/" class="view-btn" aria-label="View more button modules"
+                    style="text-decoration: none;"><span>VIEW_MORE</span></a>
+            </div>
+        </section>
+
+        <!-- LISTS SECTION -->
+        <section id="lists-section" aria-label="Lists Section" tabindex="0">
+            <div class="section-label"></div>
+            <div class="section-title">
+                <h1>Structured lists </h1>
+            </div>
+            <div class="flux-grid">
+                <!-- LIST SOURCE (LEFT) -->
+                <article class="flux-card">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Unique_Flow_Engine</div>
+                    <pre>/* 3D Floating & Typewriting */
+.list-node {
+  animation: float3D 6s infinite;
+}
+.item {
+  animation: typing 3s steps(30);
+}</pre>
+                </article>
+
+                <!-- LIST DESIGN (RIGHT) -->
+                <article class="flux-card preview"
+                    style="min-height: 250px; display: flex; align-items: center; justify-content: center;">
+                    <div class="floating-list-container">
+                        <ul class="typewriter-list">
+                            <li class="typewriter-item">Modular Design Principles</li>
+                            <li class="typewriter-item">Flux Architecture Patterns</li>
+                            <li class="typewriter-item">Neon Themed Components</li>
+                            <li class="typewriter-item">GPU Accelerated Effects</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- SYSTEM SOURCE (LEFT) -->
+                <article class="flux-card">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Arch_Manifest</div>
+                    <pre>&lt;ul class="flux-list"&gt;
+  &lt;li&gt;System_Init&lt;/li&gt;
+  &lt;li&gt;Node_Connect&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                </article>
+
+                <!-- SYSTEM DESIGN (RIGHT) -->
+                <article class="flux-card preview"
+                    style="min-height: 250px; display: flex; align-items: center; justify-content: center;">
+                    <div class="floating-list-container"
+                        style="border-color: rgba(209, 77, 151, 0.3); animation-delay: -3s;">
+                        <ul class="typewriter-list">
+                            <li class="typewriter-item" style="color: #d14d97; border-color: #d14d97;">Setup ALPHA_NS_UI
+                            </li>
+                            <li class="typewriter-item" style="color: #d14d97; border-color: #d14d97;">Design Hero
+                                Systems</li>
+                            <li class="typewriter-item" style="color: #d14d97; border-color: #d14d97;">Implement
+                                Interactive Buttons</li>
+                            <li class="typewriter-item" style="color: #d14d97; border-color: #d14d97;">Integrate 3D
+                                Simulations</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+            <div class="section-footer">
+                <a href="https://alphatech05.github.io/list_UI/" class="view-btn" aria-label="View more list details"
+                    style="text-decoration: none;"><span>VIEW_MORE</span></a>
+            </div>
+        </section>
+
+        <!-- CARDS SECTION -->
+        <section id="cards-section" aria-label="Cards Section" tabindex="0">
+            <div class="section-label"></div>
+            <div class="section-title">
+                <h1>Visual Card Layouts</h1>
+            </div>
+            <div class="flux-grid">
+                <article class="flux-card" aria-label="Kinetic Stack source code">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Stack_Engine</div>
+                    <pre>/* Shifting Logic */
+function shuffle() {
+  cards.forEach((c, i) => {
+    c.style.transform = `translateX(${i*20}px) translateZ(${i*-50}px)`;
+  });
+}</pre>
+                </article>
+                <article class="flux-card preview" aria-label="Kinetic Stack preview">
+                    <div class="stack-container" id="kinetic-stack" style="perspective: 1200px;">
+                        <!-- Cards injected by JS -->
+                    </div>
+                </article>
+
+                <article class="flux-card" aria-label="Escape Login source code">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Escape_Logic</div>
+                    <pre>/* Evasion Engine */
+btn.onmousemove = e => {
+  const x = Math.random() * 100 - 50;
+  const y = Math.random() * 100 - 50;
+  btn.style.translate = `${x}px ${y}px`;
+};</pre>
+                </article>
+                <article class="flux-card preview" aria-label="Escape Login preview">
+                    <div class="escape-form">
+                        <input type="text" placeholder="SEC_USER_ID">
+                        <input type="password" placeholder="SEC_AUTH_KEY">
+                        <div class="btn-escape-container">
+                            <button class="escape-btn" id="escape-btn">LOGIN_NODE</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="section-footer">
+                <a href="https://alphatech05.github.io/Cardes_UI/" class="view-btn" aria-label="View more card details"
+                    style="text-decoration: none;"><span>VIEW_MORE</span></a>
+            </div>
+        </section>
+
+        <!-- MARQUEE SECTION -->
+        <section class="marquee" id="marquee-section" aria-label="Marquee Engine Section" tabindex="0">
+            <div class="section-label"></div>
+            <div class="section-title">
+                <h1>Marquee Engine</h1>
+            </div>
+            <div class="flux-grid">
+                <!-- SKILL CLOUD SOURCE (LEFT) -->
+                <article class="flux-card" aria-label="Skill Cloud Marquee code">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Skill_Flow_Engine</div>
+                    <pre>&lt;div class="marquee-cloud"&gt;
+  {[ {n:"React", i:"⚛️"}, {n:"Next", i:"▲"} ].map(x => (
+    &lt;div class="cloud-item"&gt;{x.i} {x.n}&lt;/div&gt;
+  ))}
+&lt;/div&gt;</pre>
+                </article>
+
+                <!-- SKILL CLOUD DESIGN (RIGHT) -->
+                <article class="flux-card preview marquee-icon-track" style="overflow: hidden;"
+                    aria-label="Skill cloud preview">
+                    <div class="marquee-cloud">
+                        <div class="cloud-item">⚛️ React</div>
+                        <div class="cloud-item">▲ Next.js</div>
+                        <div class="cloud-item">📘 TypeScript</div>
+                        <div class="cloud-item">🎨 Tailwind CSS</div>
+                        <div class="cloud-item">✨ Framer Motion</div>
+                        <div class="cloud-item">⚛️ React</div>
+                        <div class="cloud-item">▲ Next.js</div>
+                        <div class="cloud-item">📘 TypeScript</div>
+                        <div class="cloud-item">🎨 Tailwind CSS</div>
+                        <div class="cloud-item">✨ Framer Motion</div>
+                    </div>
+                </article>
+
+                <!-- VERTICAL FLOW SOURCE (LEFT) -->
+                <article class="flux-card" aria-label="Vertical Data Stream code">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Verti_Flow</div>
+                    <pre>/* Kinetic Magenta Stream */
+.stream-item {
+  color: #d14d97;
+  text-shadow: 0 0 10px #d14d9766;
+}</pre>
+                </article>
+
+                <!-- VERTICAL FLOW DESIGN (RIGHT) -->
+                <article class="flux-card preview" style="overflow: hidden; height: 190px;"
+                    aria-label="Vertical stream preview">
+                    <div class="vertical-stream">
+                        <div class="stream-item">0x8B 0x45 0x08 0x8B 0x55 0x0C</div>
+                        <div class="stream-item">SCAN_BUFFER_INIT... 100%</div>
+                        <div class="stream-item">LINKING_NODE_ALPHA_09</div>
+                        <div class="stream-item">ENCRYPT_STREAM_ACTIVE</div>
+                        <div class="stream-item">0x8B 0x45 0x08 0x8B 0x55 0x0C</div>
+                        <div class="stream-item">SCAN_BUFFER_INIT... 100%</div>
+                        <div class="stream-item">LINKING_NODE_ALPHA_09</div>
+                        <div class="stream-item">ENCRYPT_STREAM_ACTIVE</div>
+                    </div>
+                </article>
+            </div>
+            <div class="section-footer">
+                <a href="https://alphatech05.github.io/Marque_UI/" class="view-btn" aria-label="View more marquee details"
+                    style="text-decoration: none;"><span>VIEW_MORE</span></a>
+            </div>
+        </section>
+
+        <!-- THREE.JS SECTION -->
+        <section class="three" id="threejs-section" aria-label="3D Simulation Layer Section" tabindex="0">
+            <div class="section-label"></div>
+            <div class="section-title">
+                <h1>3D Simulation Layer</h1>
+            </div>
+
+            <div class="flux-grid">
+                <!-- THREE.JS CORE SOURCE (LEFT) -->
+                <article class="flux-card" aria-label="Three.js core code snippet">
+                    <button class="copy-btn" aria-label="Copy Three.js snippet" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Three_Core_Node</div>
+                    <pre>const scene = new THREE.Scene();
+const mesh = new THREE.Mesh(geometry, mat);
+scene.add(mesh);</pre>
+                </article>
+
+                <!-- THREE.JS SPINNER PREVIEW (RIGHT) -->
+                <article class="flux-card preview" aria-label="3D spinner preview">
+                    <div class="spin-box" style="color: #ff8800;"></div>
+                </article>
+
+                <!-- 3D MESH SOURCE (LEFT) -->
+                <article class="flux-card" aria-label="3D Mesh source code">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Mesh_Logic</div>
+                    <pre>/* BoxGeometry Render */
+const geometry = new BoxGeometry(2, 2, 2);
+const material = new MeshStandardMaterial({
+  color: 0x00ff88,
+  metalness: 0.7
+});</pre>
+                </article>
+
+                <!-- 3D MESH PREVIEW (RIGHT) -->
+                <article class="flux-card preview" aria-label="Three.js live render"
+                    style="padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
+                    <div id="three-container" style="width: 100%; height: 260px; background: #050505;"></div>
+                    <div id="ui-layer"
+                        style="position: absolute; top: 10px; left: 10px; color: white; pointer-events: none; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-size: 10px; text-align: left;">
+                        <div style="font-weight: 900; color: #00ff88;">THREE.JS_RENDER</div>
+                        <div>Type: 3D Mesh (Box)</div>
+                        <div>Status: Active_Logic</div>
+                    </div>
+                </article>
+            </div>
+            <div class="section-footer">
+                <a href="https://alphatech05.github.io/3D_UI/" class="view-btn" style="color: #ff8800; text-decoration: none;"
+                    aria-label="View more Three.js details"><span>VIEW_MORE</span></a>
+            </div>
+        </section>
+
+        <!-- ANIMATIONS SECTION -->
+        <section class="animations" id="animations-section" aria-label="Animation Core Section" tabindex="0">
+            <div class="section-label"></div>
+            <div class="section-title">
+                <h1>Animation Core</h1>
+            </div>
+
+            <div class="flux-grid">
+                <article class="flux-card" aria-label="Animation keyframes code snippet">
+                    <button class="copy-btn" aria-label="Copy animation keyframes"
+                        onclick="copyCode(this)">COPY</button>
+                    <pre>@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}</pre>
+                </article>
+
+                <article class="flux-card preview" aria-label="Animation preview">
+                    <div class="spin-box"
+                        style="animation: spin 3s linear infinite, pulse 2.5s ease-in-out infinite; color: #bb00ff;">
+                    </div>
+                </article>
+
+                <!-- 3D RESUME MAP SOURCE (LEFT) -->
+                <article class="flux-card" aria-label="3D Resume Map source code">
+                    <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+                    <div class="card-label">Spatial_Map</div>
+                    <pre>/* Orbit Controls & Skybox */
+const controls = new OrbitControls();
+scene.background = new Color(0x87ceeb);
+createSign("EDUCATION", -10, 5);</pre>
+                </article>
+
+                <!-- 3D RESUME MAP PREVIEW (RIGHT) -->
+                <article class="flux-card preview" aria-label="3D Resume Map preview"
+                    style="padding: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;">
+                    <div id="map-container" style="width: 100%; height: 260px; background: #e0c9a6;"></div>
+                    <div id="map-instructions"
+                        style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); color: white; padding: 8px; border-radius: 6px; pointer-events: none; font-size: 10px; text-align: left;">
+                        <b>[3D_CONTROLS]</b><br>
+                        Scroll: Zoom<br>
+                        Left: Rotate | Right: Pan
+                    </div>
+                </article>
+            </div>
+            <div class="section-footer">
+                <a href="https://alphatech05.github.io/anima_UI/" class="view-btn" style="color: #bb00ff; text-decoration: none;"
+                    aria-label="View more animation details"><span>VIEW_MORE</span></a>
+            </div>
+             <div class="section-footer">
+                <a href="https://alphatech05.github.io/ALL_UI/" class="view-btn" style="color: #eed565; text-decoration: none;"
+                    aria-label="View more animation details"><span>MORE TAMPLETES</span></a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h2>ALPHA_NS_UI Vision</h2>
+        <p>
+            ALPHA_NS_UI is a zero-dependency archival framework designed for<br />
+            high-performance interface engineering. Built on Flux Box architecture,<br />
+            it pairs Logic, Visual Output, System Data, and Interactive Modules<br />
+            in a structured system for scalable UI design.<br /><br />
+            Crafted with care by N Satish Kumar, 2026.
+        </p>
+    </footer>
+
+    <script>
+        //Copy function with high-compatibility fallback
+        function copyCode(button) {
+            const card = button.closest('.flux-card');
+            if (!card) return;
+            let textToCopy = '';
+            const pre = card.querySelector('pre');
+            if (pre) {
+                textToCopy = pre.innerText.trim();
+            } else {
+                const clone = card.cloneNode(true);
+                clone.querySelectorAll('.copy-btn, .card-label').forEach(el => el.remove());
+                textToCopy = clone.innerText.trim();
+            }
+
+            // High compatibility copy engine
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => showSuccess(button))
+                    .catch(() => fallbackCopy(textToCopy, button));
+            } else {
+                fallbackCopy(textToCopy, button);
+            }
+        }
+
+        function fallbackCopy(text, button) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showSuccess(button);
+            } catch (err) {
+                alert('UNABLE_TO_COPY: Please copy manually.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showSuccess(button) {
+            const oldText = button.textContent;
+            button.textContent = '✓ COPIED';
+            button.classList.add('copy-success');
+            setTimeout(() => {
+                button.textContent = oldText;
+                button.classList.remove('copy-success');
+            }, 2000);
+        }
+
+        // Navigation Actions
+        document.getElementById('about-btn').addEventListener('click', () => {
+            alert("ALPHA_NS_UI: Modular Flux Box UI framework by N Satish Kumar.\nExplore high-performance UI components.");
+        });
+
+        document.getElementById('help-btn').addEventListener('click', () => {
+            const email = "nsxy09@gmail.com";
+            const subject = "Contact: ALPHA_NS_UI Support";
+            const body = "Initial Inquiry from ALPHA_NS package user:";
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            alert("CONTACT INITIATED\nEmail: nsxy09@gmail.com\n\nPlease check your email client.");
+        });
+
+        // View More Actions handled by HTML links
+
+        // Card hover handled by CSS for better performance and stability
+
+        // --- MAGNETIC BUTTON ENGINE ---
+        document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
+            const btn = wrap.querySelector('.magnetic-btn');
+            wrap.addEventListener('mousemove', e => {
+                const rect = wrap.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+            });
+            wrap.addEventListener('mouseleave', () => {
+                btn.style.transform = `translate(0, 0)`;
+            });
+        });
+
+        // --- 3D CUBE PROFILE ENGINE ---
+        const team = [
+            { name: "N Satish Kumar", img: "https://image2url.com/r2/default/images/1770611636663-21ddcba8-ff19-4d14-96af-7ce2976b4bf0.jpeg", color: "#00ffff" },
+            { name: "ALPHA_NS_UI", img: "https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/2d32a9e3-a9de-4944-8e8a-5204acd1656.jpeg", color: "#d14d97" },
+            { name: "C Ajay Kumar", img: "https://image2url.com/r2/default/images/1772355586884-21469a76-bd90-4a9d-b729-ccabd80ef38b.jpeg", color: "#ff8800" },
+            { name: "Y Naveen Kumar", img: "https://image2url.com/r2/default/images/1772355654222-1c826472-ceb5-4ebe-b411-56463ed660f9.jpeg", color: "#00ff88" },
+            { name: "K Narendra", img: "https://image2url.com/r2/default/images/1772355694969-5f10d4c8-9233-42b9-b69b-9950c1f2c2ac.jpeg", color: "#bb00ff" },
+            { name: "I Mani Shankar", img: "https://image2url.com/r2/default/images/1772355736919-709542c8-e994-4580-869a-4a97eb03b6c1.jpeg", color: "#80e0ff" },
+            { name: "K Sai Nath", img: "https://image2url.com/r2/default/images/1772355782794-9a912f96-b993-4e95-bdc4-36b6e6cddd3a.jpeg", color: "#ff0000" }
+        ];
+
+        const stack = document.getElementById('kinetic-stack');
+        if (stack) {
+            team.forEach((member, i) => {
+                const card = document.createElement('div');
+                card.className = 'cube-card';
+                card.innerHTML = `<img src="${member.img}" alt="${member.name}"><div class="name-tag" style="color:${member.color}">${member.name}</div>`;
+                card.style.color = member.color;
+                card.style.boxShadow = `0 0 20px ${member.color}66`;
+                stack.appendChild(card);
+            });
+
+            let angle = 0;
+            function rotateCube() {
+                angle -= (360 / team.length);
+                const cards = stack.querySelectorAll('.cube-card');
+                cards.forEach((c, i) => {
+                    const cardAngle = (360 / team.length) * i + angle;
+                    c.style.transform = `rotateY(${cardAngle}deg) translateZ(280px)`;
+                    c.style.opacity = Math.abs(cardAngle % 360) < 90 || Math.abs(cardAngle % 360) > 270 ? '1' : '0.3';
+                });
+            }
+
+            rotateCube();
+            setInterval(rotateCube, 3000);
+        }
+
+        // --- ESCAPE LOGIN ENGINE ---
+        const escapeBtn = document.getElementById('escape-btn');
+        if (escapeBtn) {
+            escapeBtn.addEventListener('mouseover', () => {
+                const container = escapeBtn.parentElement;
+                const rect = container.getBoundingClientRect();
+                const maxX = 100;
+                const maxY = 50;
+                const newX = (Math.random() - 0.5) * maxX * 2;
+                const newY = (Math.random() - 0.5) * maxY * 2;
+                escapeBtn.style.transition = '0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                escapeBtn.style.transform = `translateX(calc(-50% + ${newX}px)) translateY(${newY}px)`;
+            });
+        }
+
+        // --- THREE.JS LIVE RENDERING ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('three-container');
+            if (!container) return;
+
+            import('three').then(THREE => {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                container.appendChild(renderer.domElement);
+
+                const geometry = new THREE.BoxGeometry(2, 2, 2);
+                const material = new THREE.MeshStandardMaterial({
+                    color: 0x00ff88,
+                    roughness: 0.3,
+                    metalness: 0.7
+                });
+                const cube = new THREE.Mesh(geometry, material);
+                scene.add(cube);
+
+                const light = new THREE.PointLight(0xffffff, 50, 100);
+                light.position.set(5, 5, 5);
+                scene.add(light);
+                scene.add(new THREE.AmbientLight(0x404040, 0.6));
+
+                camera.position.z = 5;
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    cube.rotation.x += 0.01;
+                    cube.rotation.y += 0.01;
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+
+                const resizeObserver = new ResizeObserver(() => {
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(width, height);
+                });
+                resizeObserver.observe(container);
+            }).catch(err => console.error("Three.js Load Failure:", err));
+        });
+
+        // --- THREE.JS RESUME MAP RENDERING ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('map-container');
+            if (!container) return;
+
+            Promise.all([
+                import('three'),
+                import('three/addons/controls/OrbitControls.js')
+            ]).then(([THREE, { OrbitControls }]) => {
+                const scene = new THREE.Scene();
+                scene.background = new THREE.Color(0x87ceeb);
+
+                const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+                camera.position.set(15, 15, 15);
+
+                const renderer = new THREE.WebGLRenderer({ antialias: true });
+                renderer.setSize(container.clientWidth, container.clientHeight);
+                renderer.shadowMap.enabled = true;
+                container.appendChild(renderer.domElement);
+
+                const controls = new OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.minDistance = 5;
+                controls.maxDistance = 40;
+
+                const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+                sun.position.set(10, 20, 10);
+                sun.castShadow = true;
+                scene.add(sun);
+                scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+                const ground = new THREE.Mesh(
+                    new THREE.PlaneGeometry(30, 30),
+                    new THREE.MeshStandardMaterial({ color: 0xe0c9a6 })
+                );
+                ground.rotation.x = -Math.PI / 2;
+                ground.receiveShadow = true;
+                scene.add(ground);
+
+                const roadMat = new THREE.MeshStandardMaterial({ color: 0x444444 });
+                const roadH = new THREE.Mesh(new THREE.BoxGeometry(30, 0.05, 3), roadMat);
+                const roadV = new THREE.Mesh(new THREE.BoxGeometry(3, 0.05, 30), roadMat);
+                scene.add(roadH, roadV);
+
+                function createSign(text, x, z) {
+                    const group = new THREE.Group();
+                    const post = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.5, 0.2), new THREE.MeshStandardMaterial({ color: 0x5D4037 }));
+                    post.position.y = 0.75;
+                    group.add(post);
+
+                    const board = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 0.1), new THREE.MeshStandardMaterial({ color: 0x8D6E63 }));
+                    board.position.y = 1.6;
+                    group.add(board);
+
+                    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.04, 16, 32), new THREE.MeshBasicMaterial({ color: 0xffff00 }));
+                    ring.rotation.x = Math.PI / 2;
+                    ring.position.y = 0.06;
+                    group.add(ring);
+
+                    group.position.set(x, 0, z);
+                    scene.add(group);
+                }
+
+                createSign("INTERNSHIPS", 0, -8);
+                createSign("EDUCATION", -8, 4);
+                createSign("PROJECTS", -4, 8);
+                createSign("BIO", 4, 1.5);
+                createSign("SKILLS", 10, 4);
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    controls.update();
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                const observer = new ResizeObserver(() => {
+                    const w = container.clientWidth;
+                    const h = container.clientHeight;
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                });
+                observer.observe(container);
+            }).catch(err => console.error("Resume Map Load Failure:", err));
+        });
+    </script>
+
+</body>
+
+</html>
